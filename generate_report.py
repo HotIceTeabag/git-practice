@@ -9,3 +9,4 @@ site.mkdir(exist_ok=True)
     f"<h1>OrderLab report</h1><p>Revenue: {revenue:,} KRW</p>",
     encoding="utf-8",
 )
+#FINAL!!

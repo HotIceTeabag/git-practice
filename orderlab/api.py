@@ -24,3 +24,5 @@ def create_app() -> FastAPI:
         if order_id not in store:
             raise HTTPException(status_code=404, detail="Not found")
         return {"id": order_id, "subtotal": store[order_id]}
+
+    return app

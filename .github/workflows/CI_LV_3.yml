@@ -1,5 +1,7 @@
 name: Python CI LV 3
-on: workflow_dispatch
+on:
+  push: {branches: [main]}
+  pull_request: {branches: [main]}
 
 permissions:
   contents: read

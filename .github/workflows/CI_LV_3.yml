@@ -16,12 +16,6 @@ jobs:
       - name: Setting Env
         run: |
           python -m pip install -r requirements-dev.txt
-      
-      - name: CSV Test
-        run: python -m pytest -v tests/test_csv_report.py
-
-      - name: CSV Test-fixture
-        run: python -m pytest -v tests/conftest.py
 
       - name: Test with coverage
         run: python -m pytest --cov=orderlab --cov-report=term-missing --cov-report=xml

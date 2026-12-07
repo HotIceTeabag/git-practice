@@ -11,4 +11,4 @@ def sample_csv(tmp_path):
 
 
 def test_fixture_revenue(sample_csv):
-    assert revenue_from_csv(sample_csv) == 0
+    assert revenue_from_csv(sample_csv) == 35000

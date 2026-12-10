@@ -9,6 +9,9 @@ jobs:
       MESSAGE: "HELLO"
 
     steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        
       - name: AAAA
         run: |
           echo "${{env.MESSAGE}} Nice to meet U!"

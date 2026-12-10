@@ -1,5 +1,7 @@
 name: practice
 
+env:
+  mang: mangg
 on: [push, pull_request, workflow_dispatch]
 
 jobs:
@@ -20,7 +22,7 @@ jobs:
           echo "Repo name is ${{github.repository}}"
           echo "And owner is ${{github.repository_owner}}"
           cat README.md
-          echo "${{secrets.SECRET1}}"
+          echo "$mang"
 
         
 

@@ -1,10 +1,10 @@
-name: OrderLab CI-CD
+name: practice
 
 on: [push, pull_request, workflow_dispatch]
 
 jobs:
   First:
-    runs-on: window-latest
+    runs-on: ubuntu-latest
     env: 
       MESSAGE: "HELLO"
 
@@ -15,6 +15,8 @@ jobs:
           echo "Run id is ${{github.run_id}}"
           echo "Repo name is ${{github.repository}}"
           echo "And owner is ${{github.repository_owner}}"
+          cat README.md
+          echo "${{secrets.SECRET1}}"
 
         
 

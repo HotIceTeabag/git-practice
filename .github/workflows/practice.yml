@@ -7,6 +7,7 @@ jobs:
     runs-on: ubuntu-latest
     env: 
       MESSAGE: "HELLO"
+      MSG: ${{vars.VAR1}}
 
     steps:
       - name: Checkout
@@ -14,7 +15,7 @@ jobs:
 
       - name: AAAA
         run: |
-          echo "$env.MESSAGE Nice to meet U!"
+          echo "$MSG Nice to meet U!"
           echo "Run id is ${{github.run_id}}"
           echo "Repo name is ${{github.repository}}"
           echo "And owner is ${{github.repository_owner}}"

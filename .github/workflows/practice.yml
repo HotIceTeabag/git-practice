@@ -1,0 +1,20 @@
+name: OrderLab CI-CD
+
+on: [push, pull_request, workflow_dispatch]
+
+jobs:
+  First:
+    runs-on: window-latest
+    env: 
+      MESSAGE: "HELLO"
+
+    steps:
+      - name: AAAA
+        run: |
+          echo "${{env.MESSAGE}} Nice to meet U!"
+          echo "Run id is ${{github.run_id}}"
+          echo "Repo name is ${{github.repository}}"
+          echo "And owner is ${{github.repository_owner}}"
+
+        
+

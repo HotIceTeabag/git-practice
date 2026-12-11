@@ -1,8 +1,5 @@
 def is_test(score: int, minimun: int) -> bool:
-    if score >= minimun:
-        return True
-    else:
-        return False
+    return score >= minimun
 
 
 def test_equal_score_passes():

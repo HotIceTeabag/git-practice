@@ -1,28 +1,20 @@
 name: practice
 
-env:
-  mang: mangg
-on: [push, pull_request, workflow_dispatch]
+on: workflow_dispatch
 
 jobs:
-  First:
+  TEST:
     runs-on: ubuntu-latest
-    env: 
-      MESSAGE: "HELLO"
-      MSG: ${{vars.VAR1}}
+    strategy:
+      matrix:
+        version: [3.12, 3.14]
 
     steps:
-      - name: Checkout
-        uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: {python-version: "${{matrix.version}}"}
 
-      - name: AAAA
-        run: |
-          echo "$MSG Nice to meet U!"
-          echo "Run id is ${{github.run_id}}"
-          echo "Repo name is ${{github.repository}}"
-          echo "And owner is ${{github.repository_owner}}"
-          cat README.md
-          echo "$mang"
-
-        
-
+      - run: python -m pip install -r requirements-dev.txt
+      - run: ruff check .
+      - run: ruff format --check .
+      - run: python -m pytest -q
